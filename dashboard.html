@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <h1>REN-04 Nacelle Thermal Regulation Dashboard</h1>
+
+    <p><strong>Dataset:</strong> T1.csv</p>
+    <p><strong>Source:</strong> Wind Turbine Operational Data</p>
+    <p><strong>Topic ID:</strong> REN-04</p>
+</div>
+
+<div class="card">
+    <h2>Power Statistics</h2>
+
+    <p><strong>Count:</strong> {{ stats.count }}</p>
+    <p><strong>Mean:</strong> {{ stats.mean }}</p>
+    <p><strong>Median:</strong> {{ stats.median }}</p>
+    <p><strong>Standard Deviation:</strong> {{ stats.std }}</p>
+    <p><strong>Variance:</strong> {{ stats.variance }}</p>
+    <p><strong>Minimum:</strong> {{ stats.minimum }}</p>
+    <p><strong>Maximum:</strong> {{ stats.maximum }}</p>
+</div>
+
+<div class="card">
+    <h2>Graph 1 - Histogram of Power Output</h2>
+
+    <img src="{{ url_for('static', filename='images/graph1.png') }}"
+         width="800"
+         alt="Histogram">
+</div>
+
+<div class="card">
+    <h2>Graph 2 - Scatter Plot of Power vs Wind Speed</h2>
+
+    <img src="{{ url_for('static', filename='images/graph2.png') }}"
+         width="800"
+         alt="Scatter Plot">
+</div>
+
+<div class="card">
+    <h2>Graph 3 - Box Plot of Power Output</h2>
+
+    <img src="{{ url_for('static', filename='images/graph3.png') }}"
+         width="800"
+         alt="Box Plot">
+</div>
+
+<div class="card">
+    <h2>Engineering Interpretation</h2>
+
+    <p>
+        The average power output of the turbine is
+        {{ stats.mean }} kW.
+    </p>
+
+    <p>
+        The standard deviation of
+        {{ stats.std }}
+        indicates variability in generated power.
+    </p>
+
+    <p>
+        Maximum power output is
+        {{ stats.maximum }} kW and minimum power
+        output is {{ stats.minimum }} kW.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Animation 1 - Thermal Trend</h2>
+
+    <embed
+        src="{{ url_for('static', filename='animations/animation1.html') }}"
+        width="100%"
+        height="700"
+        type="text/html">
+
+    <p>
+        This animation shows how turbine power output changes over time.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Animation 2 - Load vs Temperature</h2>
+
+    <embed
+        src="{{ url_for('static', filename='animations/animation2.html') }}"
+        width="100%"
+        height="700"
+        type="text/html">
+
+    <p>
+        This animation shows the relationship between nacelle temperature
+        and turbine operating conditions.
+    </p>
+</div>
+{% endblock %}

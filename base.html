@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>REN-04 Nacelle Thermal Regulation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+<header>
+
+    <h1>REN-04 Nacelle Thermal Regulation</h1>
+
+    <p>
+        Engineering Data Analytics Final Project
+    </p>
+
+</header>
+
+<nav>
+
+   <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('login') }}">Login</a>
+    <a href="{{ url_for('register') }}">Register</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</nav>
+
+<div class="container">
+
+{% block content %}
+{% endblock %}
+
+</div>
+
+<footer>
+
+    <p>
+        TUP Manila Computer Programming Final Project
+    </p>
+
+</footer>
+
+</body>
+</html>
